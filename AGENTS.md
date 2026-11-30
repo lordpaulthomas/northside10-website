@@ -141,7 +141,7 @@ The Sweetside VIP Coffee Club is a **$20/mo Stripe subscription** sold via a har
 
 ## Event ticketing system — LIVE since June 10 2026 (first event: Kegs & Legs, June 20 2026)
 
-> ⚠️ **Apex DNS issue (pre-existing, discovered at launch):** `thenorthside10.com` has a CNAME at the zone apex and **no A record** — it does not resolve on strict resolvers (8.8.8.8, 1.1.1.1). Only `www.thenorthside10.com` reliably works. All generated ticket links/QRs therefore use **www** (see `SITE_URL` in `lib/stripe.ts`). Proper fix: Vercel → Settings → Domains → follow the apex A-record instructions and replace the CNAME in Google Cloud DNS. Sitemap/JSON-LD still reference the apex and should be revisited after the DNS fix.
+> ✅ **Apex DNS — FIXED June 10 2026.** The bare `thenorthside10.com` had no A record at the zone apex and didn't resolve on strict resolvers (8.8.8.8, 1.1.1.1). Fixed by adding the apex A record Vercel requested (in the DNS panel for the Google `ns-cloud-a*` zone). Verified: apex resolves on Google/Cloudflare DNS and Vercel serves a 307 redirect to `https://www.thenorthside10.com/`. **www is the canonical host** (Google Search Console agrees) — keep `SITE_URL` in `lib/stripe.ts` and the live Stripe webhook endpoint on **www**. Note for Vercel navigation: the Domains panel is NOT under project Settings anymore; it's in the team dashboard sidebar (vercel.com/~/domains). Minor follow-up someday: `app/sitemap.ts` and the JSON-LD in `app/layout.tsx` still use the apex as base URL; those links now 307 to www, which works but the canonical www base would be cleaner for SEO.
 
 Self-hosted Eventbrite replacement. **No database — Stripe is the ticket store** (PaymentIntent metadata holds ticket state). One QR per order ("Admits N"), not per attendee.
 
@@ -211,7 +211,7 @@ Test cards: `4242 4242 4242 4242`. Note the Stripe CLI on this machine is logged
 
 Full production dress rehearsal completed with a real purchase: live checkout, branded email from contact@thenorthside10.com, phone QR scan, check-in, double-scan rejection, then refund + archive. Notes:
 
-- Live webhook endpoint: `we_1Tgqsr4CKdpJWVJBrVY7tCGW` → `https://www.thenorthside10.com/api/stripe/webhook` (must stay on **www**, see DNS warning above).
+- Live webhook endpoint: `we_1Tgqsr4CKdpJWVJBrVY7tCGW` → `https://www.thenorthside10.com/api/stripe/webhook` (www is the canonical host, see DNS note above).
 - Owner sale notifications go to the `CONTACT_EMAIL` list in Vercel (same list as the contact form).
 - PaymentIntents get a friendly description ("Kegs & Legs: 2 tickets + 1 extra crab leg cluster") for the Stripe dashboard.
 - Refund procedure: refund in Stripe dashboard, then set the PI's metadata `event_slug` to `archived-test-order` (or any non-event value) to free the seat and kill the QR.

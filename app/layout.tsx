@@ -74,27 +74,27 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://thenorthside10.com",
+    url: "https://www.thenorthside10.com",
     siteName: "Northside 10",
-    title: "Northside 10 - Alexandria VA Restaurant | Southern Comfort Food & Craft Cocktails",
+    title: "Northside 10 - Southern Comfort Food in Alexandria, VA",
     description:
-      "Northside 10 restaurant in Alexandria, VA - Experience bold Southern-inspired comfort food in a laid-back atmosphere. Daily specials, weekend brunch, craft cocktails, and warm hospitality.",
+      "Good people, cold drinks, big moments. Southern comfort food, craft cocktails, and weekend brunch in Del Ray, Alexandria VA.",
     images: [
       {
-        url: "https://opengraph.b-cdn.net/production/images/e778a7a2-7147-4d24-ae3e-f7e3d9e9ab0d.png?token=ZtevPaX1iCX3JZ7YZGMf1F3_nofSkSgWX7OzC4RPB9c&height=675&width=1200&expires=33298995759",
+        url: "https://www.thenorthside10.com/images/og-northside.png",
         width: 1200,
-        height: 675,
-        alt: "Northside 10 - Southern Comfort Food & Craft Cocktails",
+        height: 630,
+        alt: "Northside 10 - Southern Comfort Food & Craft Cocktails in Alexandria, VA",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Northside 10 - Alexandria VA Restaurant | Southern Comfort Food & Craft Cocktails",
+    title: "Northside 10 - Southern Comfort Food in Alexandria, VA",
     description:
-      "Northside 10 restaurant in Alexandria, VA - Experience bold Southern-inspired comfort food in a laid-back atmosphere. Daily specials, weekend brunch, and craft cocktails.",
-    images: ["https://opengraph.b-cdn.net/production/images/e778a7a2-7147-4d24-ae3e-f7e3d9e9ab0d.png?token=ZtevPaX1iCX3JZ7YZGMf1F3_nofSkSgWX7OzC4RPB9c&height=675&width=1200&expires=33298995759"],
+      "Good people, cold drinks, big moments. Bold Southern comfort food and craft cocktails in Del Ray, Alexandria.",
+    images: ["https://www.thenorthside10.com/images/og-northside.png"],
   },
   robots: {
     index: true,
@@ -145,8 +145,8 @@ export default function RootLayout({
               "alternateName": "Northside 10 Restaurant",
               "description": "Southern comfort food restaurant in Del Ray, Alexandria, VA. Bold flavors, weekend brunch, daily specials, craft cocktails, and warm hospitality.",
               "image": [
-                "https://thenorthside10.com/images/northside-logo-red.png",
-                "https://opengraph.b-cdn.net/production/images/e778a7a2-7147-4d24-ae3e-f7e3d9e9ab0d.png?token=ZtevPaX1iCX3JZ7YZGMf1F3_nofSkSgWX7OzC4RPB9c&height=675&width=1200&expires=33298995759"
+                "https://www.thenorthside10.com/images/northside-logo-red.png",
+                "https://www.thenorthside10.com/images/og-northside.png"
               ],
               "url": "https://thenorthside10.com",
               "telephone": "+1-703-888-0032",
