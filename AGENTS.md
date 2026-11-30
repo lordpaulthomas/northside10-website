@@ -8,8 +8,11 @@
 The public website for **Northside 10**, a restaurant at 10 East Glebe Road, Alexandria, VA 22305, with a sub-brand cafe called **Sweetside Cafe**. Deployed on **Vercel** at **https://thenorthside10.com**.
 
 - Phone: (703) 888-0032
-- Online ordering / loyalty / gift cards: **Toast Tab** (`northside10`)
-- Reservations: **OpenTable** (external link, no embed widget)
+- Online ordering: **SpotOn** (`https://order.spoton.com/BL-727D-C403-8E3C/app/goto`; locationId `BL-727D-C403-8E3C`). Powers all Order Now buttons (header + footer).
+- Loyalty / gift cards / live menus / specials / newsletter: **still Toast Tab** (`northside10`) — migration to SpotOn in progress (see note below).
+- Reservations: **none active right now.** OpenTable partnership canceled (Nov 2026); evaluating **Resy**. `/reservations` is a phone-reservation interim (call (703) 888-0032); no reservation buttons in header/footer/contact, and OpenTable structured data removed from `app/layout.tsx`.
+
+> ⚠️ **POS switch in progress (Nov 2026): Toast → SpotOn.** Ordering links are done (SpotOn). Still on Toast and pending migration: `/menus` + `/daily-specials` (live menu feed), `/giftcards`, `/rewards`, newsletter popup. Key constraint: **SpotOn has no open/self-serve API for a single restaurant** — the Menu API (`restaurantapi.spoton.com`, `x-api-key`, docs at developers.spoton.com/restaurant) is partner-gated via an intake form with no guaranteed timeline. So the plan is to **own the menu ourselves** (static or Sanity CMS) rather than depend on SpotOn's API; wire the SpotOn API in later only if access is granted. Requesting API access via integrationsupport@spoton.com + the account exec in parallel.
 
 ## Stack
 
@@ -60,7 +63,7 @@ Source of truth: `style-guide.html` (visual reference) + `app/globals.css` (actu
 |---|---|---|
 | `/` | `app/page.tsx` | Home: hero carousel (Vercel Blob images), welcome section, Coffee Club banner |
 | `/menus` | `app/menus/page.tsx` | Live menus pulled from Toast API |
-| `/reservations` | `app/reservations/page.tsx` | Static; OpenTable external link + hours |
+| `/reservations` | `app/reservations/page.tsx` | Static; **phone-reservation interim** (call to reserve) + hours. OpenTable canceled, Resy pending. |
 | `/catering` | `app/catering/page.tsx` | Static hero + Formspree form (`components/catering-form.tsx`) |
 | `/contact` | `app/contact/page.tsx` | Contact form → `/api/contact` → Resend |
 | `/coffee-club` | `app/coffee-club/page.tsx` | Sweetside VIP Coffee Club (see below) |
@@ -105,7 +108,7 @@ The Sweetside VIP Coffee Club is a **$20/mo Stripe subscription** sold via a har
 
 ## Key components (non-shadcn)
 
-- `components/header.tsx` — fixed nav, Order Now (Toast), OpenTable link, mobile menu
+- `components/header.tsx` — fixed nav, Order Now (SpotOn ordering link), mobile menu (reservation button removed)
 - `components/footer.tsx` — location, hours, socials, CTAs
 - `components/hero-section.tsx` — rotating hero images
 - `components/menus-content.tsx` — tabbed menu UI fed by `/api/toast/menus`

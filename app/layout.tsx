@@ -173,14 +173,6 @@ export default function RootLayout({
                 "name": "Northside 10 Menu"
               },
               "acceptsReservations": "True",
-              "reservations": {
-                "@type": "ReserveAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://www.opentable.com/r/northside-10-alexandria",
-                  "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
-                }
-              },
               "paymentAccepted": "Cash, Credit Card, Debit Card",
               "currenciesAccepted": "USD",
               "areaServed": {
@@ -219,8 +211,7 @@ export default function RootLayout({
               ],
               "sameAs": [
                 "https://www.facebook.com/northside10delray",
-                "https://www.instagram.com/northside10va/",
-                "https://www.opentable.com/r/northside-10-alexandria"
+                "https://www.instagram.com/northside10va/"
               ]
             })
           }}

@@ -90,21 +90,8 @@ export function Footer() {
             variant="default"
             className="bg-crimson-red hover:bg-warm-gold hover:text-charcoal text-soft-white font-sans uppercase tracking-wide px-8 py-6 text-base transition-colors"
           >
-            <a href="https://order.toasttab.com/online/northside10" target="_blank" rel="noopener noreferrer">
+            <a href="https://order.spoton.com/BL-727D-C403-8E3C/app/goto" target="_blank" rel="noopener noreferrer">
               Order Now →
-            </a>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            className="border-2 border-soft-white text-soft-white hover:bg-warm-gold hover:text-charcoal font-sans uppercase tracking-wide px-8 py-6 text-base bg-transparent transition-colors"
-          >
-            <a
-              href="https://www.opentable.com/r/northside-10-reservations-alexandria?restref=1164220&lang=en-US&ot_source=Restaurant%20website"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Reservations →
             </a>
           </Button>
         </div>
