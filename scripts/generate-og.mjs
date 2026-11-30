@@ -68,6 +68,12 @@ const html = `<!DOCTYPE html>
   .headline .gold{color:var(--gold);font-style:italic;font-weight:500}
   .divider{width:92px;height:5px;background:var(--gold);border-radius:4px;margin:32px 0 26px}
   .subline{font-weight:600;font-size:22px;color:rgba(249,249,249,.93);letter-spacing:.1px;white-space:nowrap}
+  /* call-to-action pill */
+  .cta{display:inline-flex;align-items:center;gap:11px;margin-top:30px;
+    background:linear-gradient(180deg,#E2C250,#D4AF37);color:var(--charcoal);
+    font-weight:800;font-size:17px;letter-spacing:1.6px;text-transform:uppercase;
+    padding:15px 30px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.32);}
+  .cta .arw{font-size:18px;font-weight:800}
 
   /* poster-style footer row */
   .footer{position:absolute;left:80px;right:80px;bottom:52px;z-index:4;display:flex;align-items:center;justify-content:space-between}
@@ -103,6 +109,7 @@ const html = `<!DOCTYPE html>
         <div class="headline">Good&nbsp;people.<br/>Cold&nbsp;drinks.<br/><span class="gold">Big moments.</span></div>
         <div class="divider"></div>
         <div class="subline">Southern comfort food &middot; Craft cocktails &middot; Weekend brunch</div>
+        <div class="cta">Order Online <span class="arw">&rarr;</span></div>
       </div>
       <div class="right">
         <span class="ring r1"></span>
